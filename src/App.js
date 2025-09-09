@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+  // Step 1: Create state for input value
+  const [name, setName] = useState("");
+
+  // Step 2: Handle onChange event
+  const handleChange = (event) => {
+    setName(event.target.value); // updates state dynamically
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Form Example</h1>
+
+      {/* Step 3: Input field with onChange */}
+      <input
+        type="text"
+        placeholder="Enter your name"
+        value={name}
+        onChange={handleChange}
+        style={{ padding: "10px", margin: "10px" }}
+      />
+
+      {/* Step 4: Display updated state */}
+      <h2>Hello, {name}</h2>
     </div>
   );
 }
